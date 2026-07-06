@@ -1,29 +1,53 @@
 import React, { useState } from 'react';
 import '../styles/Login.css';
+import { signInUser, signUpUser } from '../config/supabase';
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    setLoading(true);
+
     if (!email || !password) {
       setError('Please fill in all fields');
+      setLoading(false);
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Please enter a valid email');
+      setLoading(false);
       return;
     }
 
     setError('');
-    onLogin({
-      name: email.split('@')[0],
-      email: email,
-    });
+
+    try {
+      let result;
+      if (isSignUp) {
+        result = await signUpUser(email, password);
+      } else {
+        result = await signInUser(email, password);
+      }
+
+      if (result.error) {
+        setError(result.error.message);
+      } else {
+        onLogin({
+          name: email.split('@')[0],
+          email: email,
+          id: result.data?.user?.id,
+        });
+      }
+    } catch (err) {
+      setError('Authentication failed. Please try again.');
+    }
+    setLoading(false);
   };
 
   return (
@@ -45,7 +69,7 @@ function Login({ onLogin }) {
           </svg>
         </div>
         <h1 className="login-title">FITPULSE</h1>
-        <p className="login-subtitle">Track. Train. Transform.</p>
+        <p className="login-subtitle">{isSignUp ? 'Create Your Account' : 'Track. Train. Transform.'}</p>
         
         <form onSubmit={handleSubmit} className="login-form">
           {error && <div className="error-message">{error}</div>}
@@ -74,11 +98,22 @@ function Login({ onLogin }) {
             />
           </div>
 
-          <button type="submit" className="login-btn">Sign In</button>
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? 'Loading...' : (isSignUp ? 'Create Account' : 'Sign In')}
+          </button>
         </form>
 
         <p className="signup-text">
-          Don't have an account? <span className="signup-link">Sign Up</span>
+          {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
+          <span
+            className="signup-link"
+            onClick={() => {
+              setIsSignUp(!isSignUp);
+              setError('');
+            }}
+          >
+            {isSignUp ? 'Sign In' : 'Sign Up'}
+          </span>
         </p>
       </div>
     </div>

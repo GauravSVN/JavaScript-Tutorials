@@ -4,6 +4,8 @@ import WorkoutTracker from '../components/WorkoutTracker';
 import PerformanceChart from '../components/PerformanceChart';
 import DailyRoutine from '../components/DailyRoutine';
 import WorkoutTemplates from '../components/WorkoutTemplates';
+import NutritionTracker from '../components/NutritionTracker';
+import AdvancedAnalytics from '../components/AdvancedAnalytics';
 
 function Dashboard({ user, onLogout }) {
   const [activeTab, setActiveTab] = useState('routine');
@@ -40,19 +42,25 @@ function Dashboard({ user, onLogout }) {
           className={`nav-btn ${activeTab === 'routine' ? 'active' : ''}`}
           onClick={() => setActiveTab('routine')}
         >
-          📋 Daily Routine
+          📋 Routine
         </button>
         <button
           className={`nav-btn ${activeTab === 'tracker' ? 'active' : ''}`}
           onClick={() => setActiveTab('tracker')}
         >
-          💪 Workout Tracker
+          💪 Tracker
         </button>
         <button
-          className={`nav-btn ${activeTab === 'performance' ? 'active' : ''}`}
-          onClick={() => setActiveTab('performance')}
+          className={`nav-btn ${activeTab === 'nutrition' ? 'active' : ''}`}
+          onClick={() => setActiveTab('nutrition')}
         >
-          📊 Performance
+          🥗 Nutrition
+        </button>
+        <button
+          className={`nav-btn ${activeTab === 'analytics' ? 'active' : ''}`}
+          onClick={() => setActiveTab('analytics')}
+        >
+          📈 Analytics
         </button>
       </div>
 
@@ -64,7 +72,8 @@ function Dashboard({ user, onLogout }) {
         )}
         {activeTab === 'routine' && <DailyRoutine />}
         {activeTab === 'tracker' && <WorkoutTracker />}
-        {activeTab === 'performance' && <PerformanceChart />}
+        {activeTab === 'nutrition' && <NutritionTracker />}
+        {activeTab === 'analytics' && <AdvancedAnalytics />}
       </main>
     </div>
   );
