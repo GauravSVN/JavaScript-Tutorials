@@ -1,0 +1,344 @@
+.nutrition-tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+}
+
+.nutrition-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.12);
+  transform: translateY(-5px);
+}
+
+.summary-card:hover::before {
+  top: -25%;
+  right: -25%;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon-green);
+  margin-bottom: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+.summary-goal {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.calories-fill {
+  background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-pink) 100%);
+}
+
+.protein-fill {
+  background: linear-gradient(90deg, #ff6b6b 0%, #ff8c42 100%);
+}
+
+.carbs-fill {
+  background: linear-gradient(90deg, var(--neon-blue) 0%, var(--accent-purple) 100%);
+}
+
+.fats-fill {
+  background: linear-gradient(90deg, #ffd93d 0%, #ff9500 100%);
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.add-meal-section {
+  background: var(--card-bg);
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+.add-meal-section:hover {
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.02);
+}
+
+.add-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.meal-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.meal-input {
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 150px;
+}
+
+.meal-input.small {
+  min-width: 100px;
+}
+
+.meal-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.meal-input:focus {
+  outline: none;
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.05);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+}
+
+.add-meal-btn {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, var(--neon-green) 0%, var(--neon-pink) 100%);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.add-meal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+}
+
+.meals-history {
+  margin-top: 10px;
+}
+
+.history-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.meal-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--neon-green) 0%, var(--neon-pink) 100%);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.meal-item:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 6px 20px rgba(0, 255, 136, 0.1);
+  background: rgba(26, 31, 58, 0.8);
+}
+
+.meal-item:hover::before {
+  transform: scaleY(1);
+}
+
+.meal-info {
+  flex: 1;
+}
+
+.meal-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.meal-macros {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.macro {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.delete-meal-btn {
+  background: transparent;
+  border: none;
+  color: var(--neon-pink);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.delete-meal-btn:hover {
+  background: rgba(255, 0, 110, 0.15);
+  transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+  .nutrition-summary {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .meal-form {
+    flex-direction: column;
+  }
+
+  .meal-input,
+  .meal-input.small {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .add-meal-btn {
+    width: 100%;
+  }
+
+  .meal-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .meal-macros {
+    width: 100%;
+  }
+
+  .delete-meal-btn {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .nutrition-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-value {
+    font-size: 1.5rem;
+  }
+
+  .meal-macros {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
