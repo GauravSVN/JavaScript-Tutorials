@@ -3,6 +3,7 @@ import '../styles/Dashboard.css';
 import WorkoutTracker from '../components/WorkoutTracker';
 import PerformanceChart from '../components/PerformanceChart';
 import DailyRoutine from '../components/DailyRoutine';
+import WorkoutTemplates from '../components/WorkoutTemplates';
 
 function Dashboard({ user, onLogout }) {
   const [activeTab, setActiveTab] = useState('routine');
@@ -30,6 +31,12 @@ function Dashboard({ user, onLogout }) {
 
       <div className="dashboard-nav">
         <button
+          className={`nav-btn ${activeTab === 'templates' ? 'active' : ''}`}
+          onClick={() => setActiveTab('templates')}
+        >
+          🎯 Templates
+        </button>
+        <button
           className={`nav-btn ${activeTab === 'routine' ? 'active' : ''}`}
           onClick={() => setActiveTab('routine')}
         >
@@ -50,6 +57,11 @@ function Dashboard({ user, onLogout }) {
       </div>
 
       <main className="dashboard-content">
+        {activeTab === 'templates' && (
+          <WorkoutTemplates onApplyTemplate={(template) => {
+            alert(`Starting ${template.name}! Good luck! 💪`);
+          }} />
+        )}
         {activeTab === 'routine' && <DailyRoutine />}
         {activeTab === 'tracker' && <WorkoutTracker />}
         {activeTab === 'performance' && <PerformanceChart />}
